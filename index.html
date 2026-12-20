@@ -23,6 +23,9 @@
         rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
 </head>
 
 <body>
@@ -51,7 +54,7 @@
                     </defs>
                 </svg>
             </div>
-            <div class="preloader-brand">SQKSHI<span>®</span></div>
+            <div class="preloader-brand">BYSQKSHI<span>®</span></div>
             <div class="preloader-bar-track">
                 <div class="preloader-bar-fill" id="preloaderFill"></div>
             </div>
@@ -163,7 +166,7 @@
                 <div class="floater floater-pr" data-depth="24">
                     <div class="floater-glyph">Pr</div>
                     <span class="floater-sub">TIMELINE</span>
-                </div> 
+                </div>
 
                 <div class="floater floater-ae" data-depth="32">
                     <div class="floater-glyph floater-glyph-violet">Ae</div>
@@ -217,11 +220,13 @@
                 </div>
 
                 <h1 class="hero-title" aria-label="Professional Video Editor and Visual Artist">
-                    <span class="hero-line line-white" data-split-chars>Professional</span>
+                    <span class="hero-line line-white" data-split-chars style="color: #ffffff;">Professional</span>
+
                     <span class="hero-line line-gradient" data-split-chars>Video Editor</span>
+
                     <span class="hero-line line-last">
                         <span class="hero-amp" data-split-chars>&amp;</span>
-                        <span class="line-white" data-split-chars>Visual Artist</span>
+                        <span class="line-white" data-split-chars style="color: #ffffff;">Visual Artist</span>
                     </span>
                 </h1>
 
@@ -276,7 +281,9 @@
                     </div>
 
                     <!-- User's Actual Portrait Image -->
-                    <div class="portrait-media">
+                    <div class="portrait-media"
+                        style="position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; overflow: hidden;">
+
                         <img src="./assets/sakshi-dp.jpg"
                             alt="SQKSHI — Creative Video Editor and Graphic Designer portrait composite"
                             loading="eager">
@@ -323,6 +330,58 @@
             </div>
         </section>
 
+
+         <!-- ==========================================
+             SWARM REBUILD / INTERACTIVE 3D EXPERIENCE
+             ========================================== -->
+        <section class="section swarm-section" id="swarm" data-section="swarm">
+            <div class="container">
+                <div class="section-header section-header-split reveal-up">
+                    <div>
+                        <div class="section-tag">05 // 3D INTERACTIVE LAB</div>
+                        <h2 class="section-title">
+                            Motion Playground
+                            <span class="text-gradient">Experience.</span>
+                        </h2>
+                    </div>
+                    <p class="section-subtitle">
+                        Move your pointer through the field to attract or repel particles, or morph the swarm into
+                        geometry and typography in real time with Three.js.
+                    </p>
+                </div>
+
+                <div class="swarm-stage glass-panel reveal-up">
+                    <canvas id="swarmCanvas" aria-label="Interactive Three.js 3D particle swarm canvas"></canvas>
+
+                    <div class="swarm-hud-top">
+                        <span class="hud-pill"><i class="status-dot cyan-dot"></i><span id="swarmStatusLabel">THREE.JS
+                                // LIVE FIELD</span></span>
+                        <span class="hud-pill mono-pill" id="swarmModeReadout">SHAPE: SQKSHI</span>
+                    </div>
+
+                    <div class="swarm-controls" role="toolbar" aria-label="3D Swarm controls">
+                        <div class="swarm-shape-group">
+                            <button type="button" class="swarm-btn active" data-shape="text">SQKSHI</button>
+                            <button type="button" class="swarm-btn" data-shape="aperture">Aperture</button>
+                            <button type="button" class="swarm-btn" data-shape="sphere">Sphere</button>
+                            <button type="button" class="swarm-btn" data-shape="wave">Wave</button>
+                            <button type="button" class="swarm-btn" data-shape="free">Free Swarm</button>
+                        </div>
+
+                        <div class="swarm-action-group">
+                            <button type="button" class="swarm-btn swarm-btn-cyan" id="swarmForceToggle"
+                                aria-pressed="false">Mode: Attract</button>
+                            <button type="button" class="swarm-btn" id="swarmRebuildBtn">Rebuild Burst</button>
+                        </div>
+                    </div>
+
+                    <div class="swarm-fallback" id="swarmFallback" hidden>
+                        <p>Interactive WebGL 3D view is unavailable in this browser or reduced motion is enabled.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- ==========================================
              ABOUT SECTION
              ========================================== -->
@@ -362,13 +421,10 @@
                         </p>
 
                         <p class="about-body">
-                          A passionate Video Editor and Content Creator with 2 years of experience in crafting engaging visual stories. Skilled in video editing, storytelling, and creating impactful visuals that capture attention and communicate ideas effectively. Dedicated to delivering high-quality content with creativity, precision, and attention to detail.
-                        </p>
-
-                        <p class="about-body">
-                            I obsess over the quiet details — invisible match cuts, sound-synced pacing, balanced
-                            negative space and futuristic color palettes — so the finished visual feels effortless and
-                            unmistakably yours.
+                            A passionate Video Editor and Content Creator with 2 years of experience in crafting
+                            engaging visual stories. Skilled in video editing, storytelling, and creating impactful
+                            visuals that capture attention and communicate ideas effectively. Dedicated to delivering
+                            high-quality content with creativity, precision, and attention to detail.
                         </p>
 
                         <div class="about-pillars">
@@ -461,15 +517,15 @@
                             stylized visual effects.</p>
                     </article>
 
-                    <!-- 3. Adobe Photoshop -->
+                    <!-- 3. DaVinci Resolve -->
                     <article class="skill-card tilt-card spotlight-card reveal-card" data-tilt-max="8">
                         <div class="skill-icon-box icon-cyan" aria-hidden="true">
-                            <span class="mono-glyph">Ps</span>
+                            <span class="mono-glyph">DR</span>
                         </div>
-                        <span class="skill-meta">RASTER // DESIGN</span>
-                        <h3>Adobe Photoshop</h3>
-                        <p>High-contrast thumbnails, photo manipulation, composite lighting, retouching and poster
-                            artwork.</p>
+                        <span class="skill-meta">VIDEO // COLOR GRADING</span>
+                        <h3>DaVinci Resolve</h3>
+                        <p>Professional video editing, cinematic color grading, visual effects and audio
+                            post-production.</p>
                     </article>
 
                     <!-- 4. AI Creative Tools -->
@@ -861,57 +917,6 @@
         </section>
 
         <!-- ==========================================
-             SWARM REBUILD / INTERACTIVE 3D EXPERIENCE
-             ========================================== -->
-        <section class="section swarm-section" id="swarm" data-section="swarm">
-            <div class="container">
-                <div class="section-header section-header-split reveal-up">
-                    <div>
-                        <div class="section-tag">05 // 3D INTERACTIVE LAB</div>
-                        <h2 class="section-title">
-                            Swarm Rebuild
-                            <span class="text-gradient">Experience.</span>
-                        </h2>
-                    </div>
-                    <p class="section-subtitle">
-                        Move your pointer through the field to attract or repel particles, or morph the swarm into
-                        geometry and typography in real time with Three.js.
-                    </p>
-                </div>
-
-                <div class="swarm-stage glass-panel reveal-up">
-                    <canvas id="swarmCanvas" aria-label="Interactive Three.js 3D particle swarm canvas"></canvas>
-
-                    <div class="swarm-hud-top">
-                        <span class="hud-pill"><i class="status-dot cyan-dot"></i><span id="swarmStatusLabel">THREE.JS
-                                // LIVE FIELD</span></span>
-                        <span class="hud-pill mono-pill" id="swarmModeReadout">SHAPE: SQKSHI</span>
-                    </div>
-
-                    <div class="swarm-controls" role="toolbar" aria-label="3D Swarm controls">
-                        <div class="swarm-shape-group">
-                            <button type="button" class="swarm-btn active" data-shape="text">SQKSHI</button>
-                            <button type="button" class="swarm-btn" data-shape="aperture">Aperture</button>
-                            <button type="button" class="swarm-btn" data-shape="sphere">Sphere</button>
-                            <button type="button" class="swarm-btn" data-shape="wave">Wave</button>
-                            <button type="button" class="swarm-btn" data-shape="free">Free Swarm</button>
-                        </div>
-
-                        <div class="swarm-action-group">
-                            <button type="button" class="swarm-btn swarm-btn-cyan" id="swarmForceToggle"
-                                aria-pressed="false">Mode: Attract</button>
-                            <button type="button" class="swarm-btn" id="swarmRebuildBtn">Rebuild Burst</button>
-                        </div>
-                    </div>
-
-                    <div class="swarm-fallback" id="swarmFallback" hidden>
-                        <p>Interactive WebGL 3D view is unavailable in this browser or reduced motion is enabled.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==========================================
              CONTACT SECTION
              ========================================== -->
         <section class="section contact" id="contact" data-section="contact">
@@ -950,7 +955,7 @@
                             </a>
 
                             <!-- Instagram Placeholder -->
-                            <a href="https://www.instagram.com/madebysqkshi/" class="contact-card glass-panel"
+                            <a href="https://www.instagram.com/bysqkshi?knvt=dDhrdHh5dGs0YzJ6" class="contact-card glass-panel"
                                 data-placeholder-link="Instagram">
                                 <span class="contact-card-icon" aria-hidden="true">
                                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
@@ -962,7 +967,7 @@
                                 </span>
                                 <span class="contact-card-text">
                                     <small>INSTAGRAM <em class="placeholder-tag">Placeholder</em></small>
-                                    <strong>@madebysqkshi</strong>
+                                    <strong>Bysqkshi</strong>
                                 </span>
                                 <span class="contact-card-arrow" aria-hidden="true">↗</span>
                             </a>
@@ -1098,7 +1103,7 @@
             </nav>
 
             <div class="footer-socials" aria-label="Social Media Links">
-                <a href="https://www.instagram.com/madebysqkshi/" class="footer-social-link" target="_blank"
+                <a href="https://www.instagram.com/bysqkshi?knvt=dDhrdHh5dGs0YzJ6" class="footer-social-link" target="_blank"
                     rel="noopener noreferrer">Instagram</a>
                 <a href="https://www.facebook.com/profile.php?id=61591118502829" class="footer-social-link"
                     target="_blank" rel="noopener noreferrer">Facebook</a>

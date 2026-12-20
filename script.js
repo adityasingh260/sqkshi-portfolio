@@ -103,7 +103,7 @@ const PORTFOLIO_ITEMS = [
         categories: ['graphic-design'],
         categoryLabel: 'Graphic Design',
         type: 'image',
-        src: './assets/sakshi-dp.jpg',
+        src: './assets/CIC.jpg',
         isRealAsset: true,
         containImage: true,
         specs: '1:1 · Graphic Composite',
@@ -213,18 +213,18 @@ function playHeroEntrance() {
 
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
     tl.from('.availability-badge', { y: 18, opacity: 0, duration: 0.55 })
-      .from('.hero-title .split-char', {
-          y: 36,
-          opacity: 0,
-          rotateX: -40,
-          stagger: 0.018,
-          duration: 0.65,
-          transformOrigin: '50% 100%'
-      }, '-=0.3')
-      .from('.hero-description', { y: 18, opacity: 0, duration: 0.5 }, '-=0.35')
-      .from('.hero-buttons > *', { y: 16, opacity: 0, stagger: 0.08, duration: 0.45 }, '-=0.3')
-      .from('.portrait-stage', { y: 34, opacity: 0, scale: 0.96, duration: 0.75 }, '-=0.45')
-      .from('.floater', { scale: 0.75, opacity: 0, stagger: 0.07, duration: 0.55 }, '-=0.55');
+        .from('.hero-title .split-char', {
+            y: 36,
+            opacity: 0,
+            rotateX: -40,
+            stagger: 0.018,
+            duration: 0.65,
+            transformOrigin: '50% 100%'
+        }, '-=0.3')
+        .from('.hero-description', { y: 18, opacity: 0, duration: 0.5 }, '-=0.35')
+        .from('.hero-buttons > *', { y: 16, opacity: 0, stagger: 0.08, duration: 0.45 }, '-=0.3')
+        .from('.portrait-stage', { y: 34, opacity: 0, scale: 0.96, duration: 0.75 }, '-=0.45')
+        .from('.floater', { scale: 0.75, opacity: 0, stagger: 0.07, duration: 0.55 }, '-=0.55');
 }
 
 function initScrollAnimations() {
@@ -476,8 +476,8 @@ function initHeroVideo() {
         bgVid.muted = true;
         const p1 = mainVid.play();
         const p2 = bgVid.play();
-        if (p1 && typeof p1.catch === 'function') p1.catch(() => {});
-        if (p2 && typeof p2.catch === 'function') p2.catch(() => {});
+        if (p1 && typeof p1.catch === 'function') p1.catch(() => { });
+        if (p2 && typeof p2.catch === 'function') p2.catch(() => { });
         updateToggleUI(false);
     }
 
@@ -501,7 +501,7 @@ function initHeroVideo() {
         if (now - lastSync < 900) return;
         lastSync = now;
         if (Math.abs(bgVid.currentTime - mainVid.currentTime) > 0.25) {
-            try { bgVid.currentTime = mainVid.currentTime; } catch (_) {}
+            try { bgVid.currentTime = mainVid.currentTime; } catch (_) { }
         }
     });
 
@@ -623,7 +623,7 @@ function initPortfolio(loadEditorFromUrl) {
             if (vid && FINE_POINTER && !REDUCED_MOTION) {
                 card.addEventListener('pointerenter', () => {
                     const p = vid.play();
-                    if (p && typeof p.catch === 'function') p.catch(() => {});
+                    if (p && typeof p.catch === 'function') p.catch(() => { });
                 });
                 card.addEventListener('pointerleave', () => {
                     vid.pause();
@@ -900,7 +900,7 @@ function initVideoEditor() {
         }
         try {
             ctx.drawImage(video, sx, sy, sw, sh, 0, 0, dw, dh);
-        } catch (_) {}
+        } catch (_) { }
     }
 
     function updateTimelineUI() {
@@ -1034,7 +1034,7 @@ function initVideoEditor() {
             if (video.currentTime < trimStart || video.currentTime >= trimEnd - 0.05) {
                 video.currentTime = trimStart;
             }
-            video.play().catch(() => {});
+            video.play().catch(() => { });
         } else {
             video.pause();
         }
@@ -1226,7 +1226,7 @@ function initVideoEditor() {
             if (vStream && !video.muted) {
                 vStream.getAudioTracks().forEach((track) => stream.addTrack(track));
             }
-        } catch (_) {}
+        } catch (_) { }
 
         const chunks = [];
         try {
@@ -1403,15 +1403,18 @@ function initSwarm3D() {
     geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
+
     const material = new THREE.PointsMaterial({
-        size: isMobile ? 0.24 : 0.22,
+        size: isMobile ? 0.30 : 0.27,
         map: makeSpriteTexture(),
         vertexColors: true,
         transparent: true,
-        opacity: 0.96,
+        opacity: 1.0,
         depthWrite: false,
-        blending: THREE.AdditiveBlending
+        blending: THREE.AdditiveBlending,
+        sizeAttenuation: true
     });
+
 
     const points = new THREE.Points(geometry, material);
     scene.add(points);
@@ -1455,7 +1458,7 @@ function initSwarm3D() {
                 cachedTextPts = refreshed;
                 if (currentShape === 'text') assignShape('text');
             }
-        }).catch(() => {});
+        }).catch(() => { });
     }
 
     const SHAPE_LABELS = {
@@ -1546,6 +1549,43 @@ function initSwarm3D() {
         pointerActive = true;
     }, { passive: true });
 
+
+    // CLICK / TOUCH PARTICLE EXPLOSION
+    canvas.addEventListener('pointerdown', (e) => {
+        const rect = canvas.getBoundingClientRect();
+
+        const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        const ny = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+        const vec = new THREE.Vector3(nx, ny, 0.5).unproject(camera);
+        const dir = vec.sub(camera.position).normalize();
+        const dist = -camera.position.z / dir.z;
+
+        pointerWorld.copy(camera.position).add(dir.multiplyScalar(dist));
+        pointerActive = true;
+
+        const radius = 5.5;
+
+        for (let i = 0; i < COUNT; i++) {
+            const i3 = i * 3;
+
+            const dx = positions[i3] - pointerWorld.x;
+            const dy = positions[i3 + 1] - pointerWorld.y;
+            const dz = positions[i3 + 2];
+
+            const distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
+
+            if (distance < radius && distance > 0.01) {
+                const strength = (1 - distance / radius) * 2.2;
+
+                velocities[i3] += (dx / distance) * strength;
+                velocities[i3 + 1] += (dy / distance) * strength;
+                velocities[i3 + 2] += (dz / distance) * strength;
+            }
+        }
+    }, { passive: true });
+
+
     canvas.addEventListener('pointerleave', () => { pointerActive = false; });
 
     // Controls
@@ -1592,9 +1632,8 @@ function initSwarm3D() {
         const arr = posAttr.array;
 
         const isFree = currentShape === 'free';
-        const stiffness = isFree ? 0.008 : 0.042;
-        const damping = isFree ? 0.94 : 0.85;
-
+        const stiffness = isFree ? 0.012 : 0.055;
+        const damping = isFree ? 0.94 : 0.88;
         for (let i = 0; i < COUNT; i++) {
             const i3 = i * 3;
             let px = arr[i3];
@@ -1698,7 +1737,7 @@ function initContact() {
         const subject = `Project Inquiry (${service}) — from ${name}`;
 
         const body =
-`Hello Sakshi,
+            `Hello Sakshi,
 
 I would like to discuss a creative project with you.
 

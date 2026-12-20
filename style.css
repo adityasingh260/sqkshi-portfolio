@@ -7,49 +7,80 @@
      Twilight Slate Base: #0E1320
    ========================================================== */
 
+
 :root {
+    /* PRIMARY ACCENT COLORS */
     --blue: #2583FF;
     --blue-rgb: 37, 131, 255;
+
     --lavender: #FF4FA3;
     --lavender-rgb: 255, 79, 163;
-    --peach: #ffffff;
-    --peach-rgb: 245, 240, 245;
 
-    /* Black, Electric Blue & Neon Rose */
+    --peach: #ffffff;
+    --peach-rgb: 255, 255, 255;
+
+    /* NEW ACCENT COLORS */
+    --violet: #9B68FF;
+    --violet-rgb: 155, 104, 255;
+
+    --teal: #25D9C2;
+    --teal-rgb: 37, 217, 194;
+
+    /* BLACK, ELECTRIC BLUE & NEON ROSE */
     --bg: #08090D;
     --bg-deep: #030409;
     --bg-elevated: #121522;
+
     --ink-dark: #08090D;
     --white: #ffffff;
-    --muted: #e7e8ee;
-    --dim: 	#e0e2e9;
+    --muted: #E7E8EE;
+    --dim: #A5A9B8;
 
-    --border: rgb(239, 6, 247);
+    /* BORDERS */
+    --border: rgba(155, 104, 255, 0.28);
     --border-accent: rgba(37, 131, 255, 0.35);
     --border-warm: rgba(255, 79, 163, 0.35);
+    --border-teal: rgba(37, 217, 194, 0.25);
+
+    /* GLASS EFFECTS */
     --glass-bg: rgba(18, 21, 34, 0.68);
     --glass-strong: rgba(8, 9, 13, 0.88);
 
-    /* Manrope Typography */
+    /* TYPOGRAPHY */
     --font-display: 'Manrope', sans-serif;
     --font-sans: 'Manrope', sans-serif;
     --font-mono: 'Manrope', sans-serif;
 
+    /* LAYOUT */
     --radius-sm: 10px;
     --radius-md: 16px;
     --radius-lg: 24px;
     --nav-h: 78px;
+
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
-    /* Blue to Neon Rose Gradient */
-    --grad-accent: linear-gradient(115deg, #2583FF 0%, #9B68FF 50%, #FF4FA3 100%);
+    /* PREMIUM GRADIENTS */
+    --grad-accent: linear-gradient(
+        115deg,
+        #2583FF 0%,
+        #9B68FF 50%,
+        #FF4FA3 100%
+    );
+
     --grad-soft: linear-gradient(
         135deg,
         rgba(37, 131, 255, 0.18),
-        rgba(255, 255, 255, 0.08),
+        rgba(155, 104, 255, 0.10),
         rgba(255, 79, 163, 0.18)
     );
+
+    --grad-cyber: linear-gradient(
+        115deg,
+        #25D9C2 0%,
+        #2583FF 100%
+    );
 }
+
 
 *,
 *::before,
@@ -990,9 +1021,11 @@ body.cursor-hover .custom-cursor-ring {
 
 .portrait-card {
     position: relative;
-    width: 100%;
+    width: 350px;
+    height: 350px;
     aspect-ratio: 1 / 1;
-    border-radius: 26px;
+    max-width: 100%;
+    border-radius: 50%;
     overflow: hidden;
     background: linear-gradient(155deg, rgba(141, 185, 240, 0.18), rgba(14, 19, 32, 0.94));
     border: 1px solid rgba(233, 232, 248, 0.32);
@@ -1015,15 +1048,19 @@ body.cursor-hover .custom-cursor-ring {
 .portrait-media {
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
     overflow: hidden;
+    border-radius: 50%;
 }
 
 .portrait-media img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center;
-    transition: transform 0.65s var(--ease-out), filter 0.5s ease;
+    border-radius: 50%;
 }
 
 .portrait-card:hover .portrait-media img {
@@ -3475,4 +3512,17 @@ input[type="range"]:disabled {
     height: 100%;
     object-fit: contain;
     object-position: center;
+}
+.hero-title,
+.hero-title span {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* SWARM NEON GLOW */
+.swarm-stage {
+    box-shadow:
+        0 0 25px rgba(79, 142, 224, 0.829),
+        0 0 55px rgba(146, 106, 228, 0.842),
+        inset 0 0 35px rgba(235, 107, 168, 0.815);
+    border: 1px solid rgba(217, 228, 63, 0.836);
 }
