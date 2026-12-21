@@ -13,10 +13,10 @@
 
 const PORTFOLIO_ITEMS = [
     {
-        id: 'featured-showreel',
-        title: 'Featured Edit — Showreel Clip',
-        categories: ['video-editing', 'cinematic'],
-        categoryLabel: 'Video Editing · Cinematic',
+        id: 'video-editing-intro',
+        title: 'Video Editing — Intro',
+        categories: ['video-editing'],
+        categoryLabel: 'Video Editing',
         type: 'video',
         src: './assets/intro.mp4',
         isRealAsset: true,
@@ -25,18 +25,20 @@ const PORTFOLIO_ITEMS = [
         description: 'Featured creative video edit.',
         tags: ['Showreel', 'Video Editing', 'MP4']
     },
+
     {
-        id: 'video-editing-intro',
-        title: 'Video Editing — Intro',
+        id: 'Travel project',
+        title: 'Travel Video Edit',
         categories: ['video-editing'],
         categoryLabel: 'Video Editing',
         type: 'video',
-        src: './assets/works/video-editing/quick-intro.mp4',
+        src: './assets/works/video-editing/travel.mp4',
         isRealAsset: true,
-        specs: 'Video Editing · MP4',
-        description: 'A video editing project showcasing creative cuts, transitions and visual storytelling.',
-        tags: ['Video Editing', 'Transitions', 'MP4']
+        specs: 'Travel Film · MP4',
+        description: 'A cinematic travel video capturing beautiful destinations, scenic landscapes and memorable moments through immersive visuals, smooth transitions and engaging storytelling.',
+        tags: ['Travel Film', 'Cinematic Editing', 'Scenic Views', 'Transitions', 'Visual Storytelling']
     },
+
     {
         id: 'reels-project',
         title: 'Reels — Short Form Edit',
@@ -85,31 +87,34 @@ const PORTFOLIO_ITEMS = [
         description: 'Original graphic design artwork.',
         tags: ['Graphic Design', 'Digital Artwork', 'PNG']
     },
+   
+{
+    id: 'advertisement-video',
+    title: 'Advertisement Video',
+    categories: ['video-editing'],
+    categoryLabel: 'Video Editing',
+    type: 'video',
+    src: './assets/works/Advertisement/advertisement.mp4',
+    isRealAsset: true,
+    specs: 'Advertisement · MP4',
+    description: 'A creative promotional video designed to capture attention, showcase products and services, and deliver a compelling brand message through engaging visuals, smooth transitions and dynamic editing.',
+    tags: ['Advertisement', 'Promotional Video', 'Brand Marketing', 'Video Editing', 'Visual Storytelling']
+},
+
     {
-        id: 'thumbnail-project',
-        title: 'Thumbnail Designs',
-        categories: ['thumbnails'],
-        categoryLabel: 'Thumbnails',
-        type: 'image',
-        src: './assets/works/thumbnails/thumbnail.jpg',
-        isRealAsset: true,
-        specs: 'Thumbnail Design · JPG',
-        description: 'Creative thumbnail design for digital video content.',
-        tags: ['Thumbnail', 'YouTube Design', 'JPG']
-    },
-    {
-        id: 'creator-identity-art',
-        title: 'Creator Identity Composite',
-        categories: ['graphic-design'],
-        categoryLabel: 'Graphic Design',
-        type: 'image',
-        src: './assets/CIC.jpg',
+        id: 'salon-video',
+        title: 'Salon Video',
+        categories: ['video-editing'],
+        categoryLabel: 'Video Editing',
+        type: 'video',
+        src: './assets/works/salon/saloon.mp4',
         isRealAsset: true,
         containImage: true,
-        specs: '1:1 · Graphic Composite',
-        description: 'Creator identity and visual design composite.',
-        tags: ['Creator Identity', 'Composite', 'Typography']
+        specs: 'Salon Promotion · Visual Edit',
+        description: 'A stylish salon visual highlighting beauty services, modern aesthetics and professional salon branding through an engaging visual presentation.',
+        tags: ['Salon', 'Beauty & Styling', 'Visual Design', 'Brand Promotion', 'Creative Editing']
     }
+
 ];
 
 
@@ -1379,7 +1384,7 @@ function initSwarm3D() {
     const colors = new Float32Array(COUNT * 3);
 
     const colorPurple = new THREE.Color('#F5B69E');
-    const colorRoyal = new THREE.Color('#E9E8F8');
+    const colorRoyal = new THREE.Color('#7d75ecea');
     const colorCyan = new THREE.Color('#8DB9F0');
     const tempColor = new THREE.Color();
 
@@ -1462,7 +1467,7 @@ function initSwarm3D() {
     }
 
     const SHAPE_LABELS = {
-        text: 'SQKSHI',
+        text: 'BYSQKSHI',
         aperture: 'APERTURE',
         sphere: 'SPHERE',
         wave: 'WAVE',
